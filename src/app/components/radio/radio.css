@@ -1,10 +1,37 @@
+/* Fundo: fotografia de rádio vintage (Gratisography via Pexels, licença Pexels).
+   Fonte: https://www.pexels.com/photo/sound-speaker-radio-microphone-484/ */
+
 .radio {
   position: relative;
+  isolation: isolate;
   padding-block: clamp(5rem, 10vw, 8rem);
   overflow: clip;
+  border-block: 1px solid rgba(231, 194, 163, 0.12);
+  background: linear-gradient(135deg, var(--ink-900), var(--ink-800) 55%, var(--ink-700));
+}
+
+.radio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("/imagens/radio-bg.jpg") center / cover no-repeat;
+  filter: saturate(0.8) contrast(1.08) brightness(0.75);
+}
+
+.radio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background:
-    radial-gradient(circle at 18% 30%, rgba(217, 164, 124, 0.1), transparent 36%),
-    linear-gradient(135deg, var(--ink-900), var(--ink-800) 55%, var(--ink-700));
+    linear-gradient(
+      90deg,
+      rgba(1, 28, 36, 0.96) 0%,
+      rgba(1, 28, 36, 0.86) 44%,
+      rgba(1, 28, 36, 0.38) 100%
+    ),
+    radial-gradient(circle at 78% 22%, rgba(217, 164, 124, 0.16), transparent 42%);
 }
 
 .radio__grid {
@@ -15,11 +42,25 @@
 }
 
 .radio__visual {
+  position: relative;
   padding: clamp(28px, 5vw, 48px);
-  border: 1px solid rgba(217, 164, 124, 0.32);
+  border: 1px solid rgba(231, 194, 163, 0.28);
   border-radius: var(--radius-lg);
-  background: linear-gradient(160deg, rgba(217, 164, 124, 0.1), rgba(255, 255, 255, 0.02));
-  box-shadow: var(--shadow-md);
+  background: linear-gradient(160deg, rgba(1, 28, 36, 0.78), rgba(7, 60, 73, 0.58));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    0 24px 60px rgba(1, 14, 19, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.radio__visual::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(231, 194, 163, 0.08);
+  border-radius: calc(var(--radius-lg) - 8px);
+  pointer-events: none;
 }
 
 .radio__label {
@@ -42,6 +83,7 @@
   font-weight: 700;
   letter-spacing: -0.06em;
   line-height: 1;
+  text-shadow: 0 4px 24px rgba(1, 28, 36, 0.5);
 }
 
 .radio__frequency span {
@@ -66,6 +108,7 @@
   height: 30%;
   border-radius: var(--radius-pill);
   background: linear-gradient(var(--sand-300), var(--sand-600));
+  box-shadow: 0 0 14px rgba(217, 164, 124, 0.22);
   transform-origin: center;
   animation: radio-pulse 1.8s ease-in-out infinite alternate;
 }
@@ -85,6 +128,12 @@
   letter-spacing: 0.02em;
 }
 
+.radio__copy .eyebrow,
+.radio__copy .section-title,
+.radio__copy .section-lead {
+  text-shadow: 0 2px 18px rgba(1, 28, 36, 0.55);
+}
+
 .radio__copy .section-title {
   margin-top: 4px;
 }
@@ -94,6 +143,16 @@
 }
 
 @media (max-width: 959px) {
+  .radio::before {
+    background-position: 68% center;
+  }
+
+  .radio::after {
+    background:
+      linear-gradient(180deg, rgba(1, 28, 36, 0.92), rgba(1, 28, 36, 0.76)),
+      radial-gradient(circle at 80% 12%, rgba(217, 164, 124, 0.12), transparent 50%);
+  }
+
   .radio__grid {
     grid-template-columns: 1fr;
   }
