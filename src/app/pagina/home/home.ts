@@ -6,6 +6,8 @@ import { CommonModule } from '@angular/common';
 import { Estatistica } from '../../components/sobre-dr-bernardino/estatistica';
 import { P7 } from '../../components/p7/p7';
 import { GestaoSecao } from '../../components/portifolio/gestao-secao';
+import { PalestraCta } from '../../components/palestra-cta/palestra-cta';
+import { Radio } from '../../components/radio/radio';
 import { P7Existe } from '../../components/podacast-section/p7-existe';
 import { Contacto } from '../../components/servico/contacto';
 import { Navbar } from '../../components/navbar/navbar';
@@ -20,6 +22,8 @@ import { Navbar } from '../../components/navbar/navbar';
     Estatistica,
     P7,
     GestaoSecao,
+    PalestraCta,
+    Radio,
     P7Existe,
     Contacto
   ],

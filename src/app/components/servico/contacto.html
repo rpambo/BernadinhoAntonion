@@ -1,83 +1,149 @@
-<div id="servicos" class="uk-section" style="background-color: #012933;">
-    <div class="" style="background-color: transparent;">
-        <h1 class="text-servico reveal-fade" style="font-size: 2.5rem; font-family: 'sora'; text-transform: uppercase; color: #a47b67; text-align: center    ;" uk-scrollspy="cls: reveal-active; delay: 100">Promova <strong>equilíbrio emocional</strong> e melhores resultados na vida pessoal e profissional</h1>
+<section id="servicos" class="services" aria-labelledby="servicos-titulo">
+  <div class="uk-container">
+    <header class="section-head section-head--center">
+      <p class="eyebrow">Áreas de atuação</p>
+      <h2 id="servicos-titulo" class="section-title">
+        Promova equilíbrio emocional e melhores resultados
+      </h2>
+      <p class="section-lead">
+        Na vida pessoal e profissional, cada programa é desenhado para transformar
+        conhecimento em prática — com pessoas, equipas e organizações.
+      </p>
+    </header>
 
-        <div uk-slider="finite: false; autoplay: true;">
-        <div class="uk-margin-small-bottom uk-margin-medium-top uk-width-auto uk-margin-medium-left">
-            <div uk-scrollspy="cls: uk-animation-slide-left; delay:900">
-                <a href uk-slider-item="previous"  style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #f4fbff00; border: 1px solid #767676">
-                <span uk-icon="icon: chevron-left; ratio: 1.8" style="color: #767676;"></span>
-                </a>
-                <a href uk-slider-item="next"  style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: #f4fbff00; border: 1px solid #767676;">
-                <span uk-icon="icon: chevron-right; ratio: 1.8" style="color: #767676"></span>
-                </a>
+    <div uk-slider="finite: false; autoplay: true; autoplay-interval: 6000">
+      <div class="services__toolbar">
+        <button
+          class="slider-btn"
+          type="button"
+          uk-slider-item="previous"
+          aria-label="Serviço anterior"
+        >
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button
+          class="slider-btn"
+          type="button"
+          uk-slider-item="next"
+          aria-label="Serviço seguinte"
+        >
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="uk-slider-container">
+        <div
+          class="uk-slider-items services__grid"
+        >
+          <div class="service-card">
+            <div class="service-card__media">
+              <img
+                data-src="imagens/banner-movimento-onda-branca.png"
+                uk-img
+                alt="Movimento Onda Branca — saúde mental e produtividade no centro da vida moderna"
+                loading="lazy"
+              >
             </div>
-        </div>
-        <div  class="uk-slider-container uk-padding uk-padding-remove-top uk-padding-remove-bottom ">
-            <div class="uk-slider-items text-servico reveal-fade uk-child-width-1-3@l uk-grid-match uk-child-width-1-3@s uk-child-width-1-3@m uk-child-width-1-1 uk-child-width-1-1@s uk-grid " uk-scrollspy="cls: reveal-active; delay: 100">
-
-                <div class="uk-card uk-card-default first-slide" style="background-color: #012933;">
-                    <div class="uk-card-body" style="background-color: #013f4f; border: 1px solid #a47b67;">
-                        <div class="uk-card-media-bottom">
-                        <img data-src="imagens/banner-movimento-onda-branca.png" uk-img style="width:100%;" alt=" Movimento Onda Branca, iniciativa do Bernardino Antonio movida pelo propósito de colocar a saúde mental e a produtividade no centro da vida moderna.">
-                    </div>
-                        <h3 style="font-size: 22px; color: #E6EEF6; text-transform: capitalize; font-weight: 500;">Movimento onda branca</h3>
-                        <p style="color: #E6EEF6; font-size: 16px;">A Onda Branca, iniciativa do Bernardino Antonio movida pelo propósito de colocar a saúde mental e a produtividade no centro da vida moderna.</p>
-                        <a href="https://ondabrancaangola.com" target="_blank" style="color: #fff; font-size: 16px;">Saiba mais <span uk-icon="icon: arrow-right"></span></a>
-                    </div>
-                    
-                </div>
-
-                <div class="uk-card uk-card-default first-slide" style="background-color: #012933;">
-                    <div class="uk-card-body" style="background-color: #013f4f; border: 1px solid #a47b67;">
-                        <div class="uk-card-media-bottom">
-                        <img data-src="imagens/banner-p7.png" uk-img style="width:100%;" alt="Programa de saúde mental no trabalho para prevenção, apoio psicológico e promoção do bem-estar nas empresas">
-                    </div>
-                        <h3 style="font-size: 22px; color: #E6EEF6; text-transform: capitalize; font-weight: 500;">P7</h3>
-                        <p style="color: #E6EEF6; font-size: 16px;">O Programa de Saúde Emocional no Trabalho ajuda empresas a criar ambientes equilibrados, com foco em prevenção e bem-estar.</p>
-                        <a  href="https://ondabrancaangola.com/programa-de-saude-emocional-do-trabalhador" target="_blank" style="color: #6FAF98; font-size: 16px;">Saiba mais  <span uk-icon="icon: arrow-right"></span></a>
-                    </div>
-                    
-                </div>
-
-                <div class="uk-card uk-card-default first-slide" style="background-color: #012933;">
-                    <div class="uk-card-body" style="background-color: #013f4f; border: 1px solid #a47b67;">
-                        <div class="uk-card-media-bottom">
-                        <img data-src="imagens/banner-p7-mentoria.png" uk-img style="width:100%;" alt="Mentorias estratégicas para líderes, focadas em decisões conscientes e equilíbrio emocional.">
-                    </div>
-                        <h3 style="font-size: 22px; color: #E6EEF6; text-transform: capitalize; font-weight: 500;">P7 - Mentoria</h3>
-                        <p style="color: #E6EEF6; font-size: 16px;">Mentorias estratégicas para líderes, focadas em decisões conscientes e equilíbrio emocional.</p>
-                        <a  href="https://ondabrancaangola.com/programa-de-saude-emocional-do-trabalhador-mentoria" target="_blank" style="color: #fff; font-size: 16px;">Saiba mais  <span uk-icon="icon: arrow-right"></span></a>
-                    </div>
-                    
-                </div>
-                <!--
-                <div class="uk-card uk-card-default first-slide" style="background-color: #012933;">
-                    <div class="uk-card-body" style="background-color: #013f4f; border: 1px solid #a47b67;">
-                        <div class="uk-card-media-bottom">
-                        <img data-src="imagens/banner-projecto-de-qualidade-de-vida.png" uk-img style="width:100%;" alt="Programa de saúde mental no trabalho para prevenção, apoio psicológico e promoção do bem-estar nas empresas">
-                    </div>
-                        <h3 style="font-size: 22px; color: #E6EEF6; text-transform: capitalize; font-weight: 500;">Projecto de Qualidade de Vida</h3>
-                        <p style="color: #E6EEF6; font-size: 16px;">Programas e iniciativas que promovem bem-estar, equilíbrio emocional, produtividade saudável e desenvolvimento pessoal.</p>
-                        <a href="https://ondabrancaangola.com/projecto-de-qualidade-de-vida" target="_blank" style="color: #fff; font-size: 16px;">Saiba mais  <span uk-icon="icon: arrow-right"></span></a>
-                    </div>
-                    
-                </div>
-                -->
-                <div class="uk-card uk-card-default first-slide" style="background-color: #012933;">
-                    <div class="uk-card-body" style="background-color: #013f4f; border: 1px solid #a47b67;">
-                        <div class="uk-card-media-bottom">
-                        <img data-src="imagens/banner-palestra-e-workshops.png" uk-img style="width:100%;" alt="">
-                    </div>
-                        <h3 style="font-size: 22px; color: #E6EEF6; text-transform: capitalize; font-weight: 500;">Palestras e workshops</h3>
-                        <p style="color: #E6EEF6; font-size: 16px;">Gestão do stress; prevenção e controlo da depressão e da ansiedade; estratégias para a qualidade de vida pessoal e laboral.</p>
-                        <a href="https://ondabrancaangola.com/palestra-e-workshop" style="color: #fff; font-size: 16px;">Saiba mais  <span uk-icon="icon: arrow-right"></span></a>
-                    </div>
-                    
-                </div>
-                
+            <div class="service-card__body">
+              <h3 class="service-card__title">Movimento Onda Branca</h3>
+              <p>
+                Uma iniciativa movida pelo propósito de colocar a saúde mental e a
+                produtividade no centro da vida moderna.
+              </p>
+              <a
+                class="service-card__link"
+                href="https://ondabrancaangola.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Saiba mais
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
             </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card__media">
+              <img
+                data-src="imagens/banner-p7.png"
+                uk-img
+                alt="Programa de saúde mental no trabalho para prevenção, apoio psicológico e bem-estar nas empresas"
+                loading="lazy"
+              >
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">P7</h3>
+              <p>
+                O Programa de Saúde Emocional no Trabalho ajuda empresas a criar
+                ambientes equilibrados, com foco em prevenção e bem-estar.
+              </p>
+              <a
+                class="service-card__link"
+                href="https://ondabrancaangola.com/programa-de-saude-emocional-do-trabalhador"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Saiba mais
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card__media">
+              <img
+                data-src="imagens/banner-p7-mentoria.png"
+                uk-img
+                alt="Mentorias estratégicas para líderes, focadas em decisões conscientes e equilíbrio emocional"
+                loading="lazy"
+              >
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">P7 — Mentoria</h3>
+              <p>
+                Mentorias estratégicas para líderes, focadas em decisões conscientes
+                e equilíbrio emocional.
+              </p>
+              <a
+                class="service-card__link"
+                href="https://ondabrancaangola.com/programa-de-saude-emocional-do-trabalhador-mentoria"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Saiba mais
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-card__media">
+              <img
+                data-src="imagens/banner-palestra-e-workshops.png"
+                uk-img
+                alt="Palestras e workshops sobre gestão do stress, ansiedade e qualidade de vida"
+                loading="lazy"
+              >
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">Palestras e workshops</h3>
+              <p>
+                Gestão do stress; prevenção e controlo da depressão e da ansiedade;
+                estratégias para a qualidade de vida pessoal e laboral.
+              </p>
+              <a
+                class="service-card__link"
+                href="https://ondabrancaangola.com/palestra-e-workshop"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Saiba mais
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
-    </div>
-</div>
+  </div>
+</section>

@@ -1,158 +1,187 @@
-.back{
-    background-image: url(/imagens/CAPA-BERNARDINO.png);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-color: #012933;
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: clamp(640px, 100svh, 920px);
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--ink-900);
+  background-image: url("/imagens/CAPA-BERNARDINO.png");
+  background-position: center right;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
-.uk-button-default{
-    border-radius: 10px;
-    color: white;
-    border: 2px solid;
-}
-
-.uk-button-default:hover{
-    background-color: #fa8072;
-    color: white;
-    border: 2px solid #fa8072;
-}
-
-.titulo{
-    font-family: "Urbanist";
-    font-size: 2.2rem;
-}
-
-.titulo::before {
-  content: "“";
+/* Camada de leitura: protege o texto sem apagar a fotografia */
+.hero::before {
+  content: "";
   position: absolute;
-  left: -40px;
-  top: 20px;
-  font-size: 2.4em;
-  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-  font-weight: 700;
-  line-height: 1;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(1, 28, 36, 0.96) 0%,
+      rgba(1, 41, 51, 0.86) 38%,
+      rgba(1, 41, 51, 0.28) 78%
+    ),
+    linear-gradient(0deg, rgba(1, 28, 36, 0.88), transparent 38%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-block: calc(var(--header-height) + 5rem) 8rem;
+}
+
+.hero__content > * {
+  animation: hero-enter 800ms var(--ease) both;
+}
+
+.hero__content > :nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.hero__content > :nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.hero__content > :nth-child(4) {
+  animation-delay: 270ms;
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero__title {
+  max-width: 18ch;
   color: #fff;
+  font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
-@media (min-width: 344px) and (max-width: 767px) {
-    .uk-slideshow-items {
-        min-height: 550px !important;
-    }
-    
-    .back{
-        background-image: url(/imagens/bg-header-BA-2025-mobile.png) !important;
-        background-position: center top !important;
-        background-size: cover !important;
-    }
-
-    .titulo{
-        font-size: 1.6rem !important;
-        max-width: 320px !important;
-        margin: auto;
-    }
-    .conteudo{
-        text-align: center !important;
-        bottom: 50% !important;
-        left: 0 !important;
-        right: 0 !important;
-        max-width: 100% !important;
-        margin: auto !important;
-    }
-    h3{
-        font-size: 1.2rem !important;
-    }
+.hero__title span {
+  color: var(--sand-300);
 }
 
-@media (min-width: 768px) and (max-width: 1024px) {
-    .uk-slideshow-items {
-        min-height: 550px !important;
-    }
-    .back{
-        background-position: right !important;
-    }
-    .titulo{
-        font-size: 2rem;
-        max-width: 510px;
-    }
-    .conteudo{
-        max-width: 300px !important;
-    }
-    h1{
-        font-size: 2rem !important;
-    }
+.hero__lead {
+  max-width: 48ch;
+  margin-top: 24px;
+  color: rgba(243, 247, 246, 0.82);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.7;
 }
 
-.btn-gradient-animated {
-  margin-top: 25px;
-  color: #fff;
-  background: linear-gradient(
-    120deg,
-    #6A00F4,
-    #9D4EDD,
-    #B5179E,
-    #6A00F4
-  );
-  background-size: 300% 300%;
-  animation: gradientMove 6s ease infinite;
-  border: none;
-  border-radius: 5px;
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
 }
 
-/* animação */
-@keyframes gradientMove {
-  0% {
-    background-position: 0% 50%;
+.hero__scroll {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  animation: hero-float 2.6s ease-in-out infinite;
+  transition: color var(--transition);
+}
+
+.hero__scroll:hover {
+  color: var(--sand-300);
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
   }
   50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+    transform: translate(-50%, 8px);
   }
 }
 
-/* hover brilhante */
-.btn-gradient-animated:hover {
-  animation-duration: 3s;
-  transform: translateY(-2px);
-  box-shadow:
-    0 0 8px rgba(157, 78, 221, 0.6),
-    0 0 20px rgba(181, 23, 158, 0.5),
-    0 0 40px rgba(106, 0, 244, 0.4);
+/* ==========================================================================
+   Responsivo
+   ========================================================================== */
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 700px;
+    background-image: url("/imagens/bg-header-BA-2025-mobile.png");
+    background-position: center top;
+  }
+
+  .hero::before {
+    background:
+      linear-gradient(180deg, rgba(1, 28, 36, 0.72) 0%, rgba(1, 28, 36, 0.94) 62%),
+      linear-gradient(90deg, rgba(1, 28, 36, 0.6), rgba(1, 28, 36, 0.6));
+  }
+
+  .hero__content {
+    padding-block: calc(var(--header-height) + 3rem) 7rem;
+    text-align: center;
+  }
+
+  .hero__title,
+  .hero__lead {
+    margin-inline: auto;
+  }
+
+  .hero__title {
+    max-width: 20ch;
+    font-size: clamp(1.85rem, 8vw, 2.4rem);
+  }
+
+  .hero__lead {
+    max-width: 34ch;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .eyebrow {
+    justify-content: center;
+  }
 }
 
-/* opcional: foco acessível */
-.btn-gradient-animated:focus {
-  outline: none;
-  box-shadow:
-    0 0 0 3px rgba(255, 255, 255, 0.25),
-    0 0 25px rgba(157, 78, 221, 0.6);
-}
-
-/* Desktop / tablet (padrão) */
-.back {
-    background-image: url('/imagens/CAPA-BERNARDINO.png');
-    background-size: cover;
-    background-position: left;
-}
-
-.scroll-down {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  animation: float 2s ease-in-out infinite;
-  cursor: pointer;
-  z-index: 20;
-}
-
-@keyframes float {
-  0% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(10px); }
-  100% { transform: translateX(-50%) translateY(0); }
-}
-
-.scroll-down span {
-  color: white;
-  opacity: 0.8;
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero__title {
+    max-width: 16ch;
+    font-size: 2.6rem;
+  }
 }

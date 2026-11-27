@@ -1,0 +1,44 @@
+.booking {
+  position: relative;
+  padding-block: clamp(4.5rem, 9vw, 7rem);
+  border-block: 1px solid var(--line-dark);
+  background:
+    linear-gradient(90deg, rgba(1, 28, 36, 0.96) 0%, rgba(1, 28, 36, 0.78) 48%, rgba(1, 28, 36, 0.55) 100%),
+    url("/imagens/CAPA-BERNARDINO.png") center 34% / cover no-repeat;
+  color: var(--on-dark);
+}
+
+.booking::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(1, 28, 36, 0.6), transparent 65%);
+  pointer-events: none;
+}
+
+.booking__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.booking__title {
+  max-width: 19ch;
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  line-height: 1.08;
+  text-wrap: balance;
+  text-shadow: 0 4px 28px rgba(1, 28, 36, 0.65);
+}
+
+.booking .btn {
+  margin-top: 30px;
+}
+
+@media (max-width: 767px) {
+  .booking {
+    background-position: 62% center;
+  }
+
+  .booking .btn {
+    width: 100%;
+  }
+}

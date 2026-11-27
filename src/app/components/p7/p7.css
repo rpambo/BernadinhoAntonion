@@ -1,72 +1,91 @@
-h3{
-    font-family: "Sora";
-    font-weight: 300;
-    font-size: 1.8rem;
-    color: WHITE;
+.p7-section {
+  position: relative;
+  padding-block: clamp(5rem, 10vw, 8.5rem);
+  overflow: clip;
+  background:
+    linear-gradient(90deg, rgba(1, 28, 36, 0.94) 0%, rgba(1, 34, 43, 0.78) 55%, rgba(1, 34, 43, 0.5) 100%),
+    url("/imagens/bg-impacto-P7.jpg") center / cover no-repeat;
 }
 
-p{
-    font-family: 'Sora';
-    font-size: 1rem;
-    font-weight: 300;
-    color: WHITE;
-    text-align: justify;
+.p7__copy {
+  align-self: center;
 }
 
-.img-col {
-    display: flex;
-    align-items: flex-end;   /* cola a imagem no bottom */
-    justify-content: flex-end; /* mantém alinhado à direita */
+.p7-section .eyebrow {
+  color: var(--sand-300);
 }
 
-.card.reveal-fade {
-  opacity: 0;
-  transform: translateX(40px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+.p7__copy .section-title {
+  color: var(--sand-300);
+  font-weight: 700;
+  text-shadow: 0 2px 24px rgba(1, 28, 36, 0.45);
 }
 
-.card.reveal-active {
-  opacity: 1;
-  transform: translateX(0);
+.p7__copy p {
+  max-width: 62ch;
+  color: var(--on-dark-muted);
+  line-height: 1.8;
 }
 
-/* TEXTO */
-.text-servico.reveal-fade {
-  opacity: 0;
-  transform: translateY(20px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+.p7__copy p strong {
+  color: var(--on-dark);
+  font-weight: 600;
 }
 
-.text-servico.reveal-active {
-  opacity: 1;
-  transform: translateY(0);
+.p7__copy .section-lead {
+  margin-bottom: 18px;
+  color: rgba(243, 247, 246, 0.92);
+  font-size: 1.06rem;
 }
 
-
-@media (min-width: 344px) and (max-width: 767px) {
-    .uk-section{
-        text-align: center !important;
-    }
-    h3{
-        font-size: 2rem !important;
-    }
-    img{
-        width: 100% !important;
-    }
+.p7__copy .btn {
+  margin-top: 32px;
 }
 
-@media (min-width: 768px) {
-    h3{
-        font-size: 1.3rem ;
-    }
+/* Fixa a imagem no topo enquanto o texto do programa é lido. */
+.p7__media {
+  position: sticky;
+  top: calc(var(--header-height) + 32px);
+  display: flex;
+  align-self: flex-start;
+  align-items: flex-start;
+  justify-content: flex-start;
 }
 
-@media (min-width: 344px) and (max-width: 768px) {
-    .uk-container{
-        text-align: justify !important;
-        padding: 0 !important;
-    }
-    h3{
-        text-align: center !important;
-    }
+.p7__media figure {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid rgba(217, 164, 124, 0.38);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
+}
+
+.p7__media img {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100svh - var(--header-height) - 88px);
+  object-fit: contain;
+  border-radius: 20px;
+}
+
+@media (min-width: 960px) {
+  .p7__media {
+    order: 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .p7__media {
+    position: static;
+    margin-bottom: 40px;
+  }
+
+  .p7__media figure {
+    max-width: 380px;
+    margin-inline: auto;
+  }
 }

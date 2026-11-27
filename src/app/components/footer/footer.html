@@ -1,70 +1,65 @@
-<div class="uk-section efeito-cantos" style="background-color: #012933; position: relative; z-index: 1; padding-bottom: 20px;">
-    <div class="uk-container">
-        <div class="circulo"></div>
-    <div class="uk-child-width-1-4@l uk-child-width-1-4@s uk-child-width-1-4@m uk-grid">
-
-      <!-- Logo + lema -->
-      <div>
-        <img src="imagens/logo-bernadardino.svg" width="180" alt="Onda Branca">
+<footer class="site-footer">
+  <div class="uk-container">
+    <div class="uk-grid uk-grid-large uk-child-width-1-2@s uk-child-width-1-4@l" uk-grid>
+      <div class="footer-brand">
+        <a href="#inicio" uk-scroll aria-label="Bernardino António — voltar ao início">
+          <img src="imagens/logo-bernadardino.svg" width="180" alt="Bernardino António">
+        </a>
+        <p>Saúde mental, equilíbrio emocional e produtividade no trabalho.</p>
       </div>
 
-      <div>
-        <h3>Saiba mais</h3>
+      <nav aria-label="Navegação do rodapé">
+        <h3>Navegação</h3>
         <ul class="uk-list">
-          <li><a href="">Bernardino Antonio</a></li>
-          <li><a href="">GestDreams</a></li>
-          <li><a href="">Onda branca</a></li>
+          <li><a href="#sobre-bernadino" uk-scroll>Sobre</a></li>
+          <li><a href="#programa-de-saude-emocional-do-trabalhador" uk-scroll>P7</a></li>
+          <li><a href="#servicos" uk-scroll>Serviços</a></li>
+          <li><a href="#palestras" uk-scroll>Palestras</a></li>
+          <li><a href="#podcast" uk-scroll>Podcast</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h3>Contacto</h3>
+        <ul class="uk-list">
+          <li>
+            <a
+              href="https://wa.me/244945348723?text=Olá%2C%20vim%20através%20do%20site%20e%20preciso%20de%20suporte."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Falar no WhatsApp
+            </a>
+          </li>
+          <li><a href="https://ondabrancaangola.com" target="_blank" rel="noopener noreferrer">Onda Branca</a></li>
+          <li><a href="https://gestdreams.com" target="_blank" rel="noopener noreferrer">GestDreams</a></li>
+          <li><a href="/politica-de-privacidade">Privacidade</a></li>
         </ul>
       </div>
 
       <div>
-    <h3>Contacto</h3>
-
-    <ul class="uk-list">
-        <li>
-            <a 
-                href="https://wa.me/244945348723?text=Olá%2C%20vim%20através%20do%20site%20e%20preciso%20de%20suporte."
-                target="_blank"
-            >
-                Suporte
-            </a>
-        </li>
-    </ul>
-</div>
-
-      <!-- Redes sociais e contactos -->
-      <div>
         <h3>Redes sociais</h3>
-
-        <div class="uk-flex icon uk-flex-middle uk-grid-small" uk-grid>
-          <a href="https://www.instagram.com/bernardino_antonio_oficial/" target="_blank" class="uk-flex-middle" uk-tooltip="Instagram" style="font-size: 1.5rem;">
-            <i class="fab fa-instagram"></i>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/bernardino_antonio_oficial/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" uk-tooltip="Instagram">
+            <i class="fab fa-instagram" aria-hidden="true"></i>
           </a>
-          <a href="https://www.tiktok.com/@bernardino.f..ant" target="_blank" class="" uk-tooltip="TikTok" style="font-size: 1.5rem;">
-            <i class="fab fa-tiktok"></i>
+          <a href="https://www.tiktok.com/@bernardino.f..ant" target="_blank" rel="noopener noreferrer" aria-label="TikTok" uk-tooltip="TikTok">
+            <i class="fab fa-tiktok" aria-hidden="true"></i>
           </a>
-          <a href="https://www.linkedin.com/in/bernardino-antonio-12a18896/" target="_blank" class="" uk-tooltip="LinkedIn" style="font-size: 1.5rem;">
-            <i class="fab fa-linkedin-in"></i>
+          <a href="https://www.linkedin.com/in/bernardino-antonio-12a18896/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" uk-tooltip="LinkedIn">
+            <i class="fab fa-linkedin-in" aria-hidden="true"></i>
           </a>
-          <a href="https://www.youtube.com/@bernardino_antonio" target="_blank" class="" uk-tooltip="YouTube" style="font-size: 1.5rem;">
-            <i class="fab fa-youtube"></i>
+          <a href="https://www.youtube.com/@bernardino_antonio" target="_blank" rel="noopener noreferrer" aria-label="YouTube" uk-tooltip="YouTube">
+            <i class="fab fa-youtube" aria-hidden="true"></i>
           </a>
-
         </div>
       </div>
-
     </div>
 
-    <hr>
+    <hr class="footer-rule">
 
-    <div class="uk-flex uk-flex-center uk-flex-middle">
-      <div>
-        <p>
-          Copyright &copy; {{tempo}}
-          Todos os direitos reservados para Bernardino Antonio
-        </p>
-      </div>
-    </div>
+    <p class="footer-copy">
+      © {{tempo}} Bernardino António · Todos os direitos reservados.
+    </p>
   </div>
-    
-</div>
+</footer>

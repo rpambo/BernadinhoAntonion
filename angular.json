@@ -28,9 +28,9 @@
             ],
 
             "styles": [
-              "src/styles.css",
               "node_modules/cookieconsent/build/cookieconsent.min.css",
-              "public/css/uikit.min.css"
+              "public/css/uikit.min.css",
+              "src/styles.css"
             ],
 
             "scripts": [

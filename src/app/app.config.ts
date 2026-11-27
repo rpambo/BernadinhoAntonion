@@ -35,22 +35,22 @@ const cookieConfig: NgcCookieConsentConfig = {
 
   palette: {
     popup: {
-      background: '#fff',
-      text: '#272727',
-      link: '#012933EB'
+      background: '#ffffff',
+      text: '#10262b',
+      link: '#012933'
     },
 
     button: {
-      background: '#012933EB', 
-      text: '#fff',
-      border: '5px'
+      background: '#012933',
+      text: '#ffffff'
     }
   },
 
   type: 'opt-in',
 
   content: {
-    message: 'Usamos cookies para melhorar sua experiência, analisar tráfego e exibir anúncios. Você pode alterar suas preferências a qualquer momento.',
+    message: 'Usamos cookies para melhorar a sua experiência e analisar o tráfego do site. Pode alterar as suas preferências a qualquer momento.',
+    allow: 'Aceitar',
     dismiss: 'Aceitar',
     deny: 'Recusar',
     link: 'Saiba mais',
