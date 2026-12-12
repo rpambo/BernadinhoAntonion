@@ -1,0 +1,151 @@
+<button
+  type="button"
+  class="whatsapp-btn wa-trigger"
+  (click)="alternar()"
+  [attr.aria-expanded]="aberto()"
+  aria-controls="wa-painel"
+  [attr.aria-label]="aberto() ? 'Fechar formulário de contacto' : 'Abrir formulário de contacto no WhatsApp'"
+  title="Falar no WhatsApp"
+>
+  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+</button>
+
+@if (aberto()) {
+  <div class="wa-backdrop" (click)="fechar()" aria-hidden="true"></div>
+
+  <section
+    id="wa-painel"
+    class="wa-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wa-titulo"
+  >
+    <header class="wa-header">
+      <span class="wa-header__icon">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      </span>
+      <div class="wa-header__text">
+        <h2 id="wa-titulo">Fale com o Dr. Bernardino</h2>
+        <p>Preencha os dados e continue no WhatsApp.</p>
+      </div>
+      <button type="button" class="wa-close" (click)="fechar()" aria-label="Fechar">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    @if (!enviado()) {
+      <form class="wa-form" #formulario="ngForm" (ngSubmit)="enviar(formulario)" novalidate>
+        <datalist id="wa-assuntos">
+          <option value="Agendar palestra"></option>
+          <option value="Programa P7"></option>
+          <option value="Mentoria"></option>
+          <option value="Rádio Solidária"></option>
+          <option value="Outro assunto"></option>
+        </datalist>
+
+        <div class="wa-field">
+          <label for="wa-nome">Nome</label>
+          <input
+            id="wa-nome"
+            #campoNome="ngModel"
+            #campoNomeInput
+            name="nome"
+            [(ngModel)]="contacto.nome"
+            type="text"
+            autocomplete="name"
+            required
+            minlength="2"
+            placeholder="O seu nome"
+          >
+          @if (campoNome.invalid && (campoNome.dirty || campoNome.touched)) {
+            <small class="wa-field__erro">Indique o seu nome (mínimo 2 caracteres).</small>
+          }
+        </div>
+
+        <div class="wa-field">
+          <label for="wa-numero">Número de telefone</label>
+          <input
+            id="wa-numero"
+            #campoNumero="ngModel"
+            name="numero"
+            [(ngModel)]="contacto.numero"
+            type="tel"
+            autocomplete="tel"
+            required
+            pattern="[+]?[0-9 ()-]{9,20}"
+            placeholder="+244 945 348 723"
+          >
+          @if (campoNumero.invalid && (campoNumero.dirty || campoNumero.touched)) {
+            <small class="wa-field__erro">Indique um número válido, com código do país.</small>
+          }
+        </div>
+
+        <div class="wa-field">
+          <label for="wa-assunto">Assunto</label>
+          <input
+            id="wa-assunto"
+            #campoAssunto="ngModel"
+            name="assunto"
+            [(ngModel)]="contacto.assunto"
+            list="wa-assuntos"
+            type="text"
+            required
+            minlength="3"
+            placeholder="Ex.: Agendar palestra"
+          >
+          @if (campoAssunto.invalid && (campoAssunto.dirty || campoAssunto.touched)) {
+            <small class="wa-field__erro">Indique o assunto do contacto.</small>
+          }
+        </div>
+
+        <div class="wa-field">
+          <label for="wa-mensagem">Mensagem</label>
+          <textarea
+            id="wa-mensagem"
+            #campoMensagem="ngModel"
+            name="mensagem"
+            [(ngModel)]="contacto.mensagem"
+            rows="4"
+            required
+            minlength="10"
+            placeholder="Escreva aqui a sua mensagem..."
+          ></textarea>
+          @if (campoMensagem.invalid && (campoMensagem.dirty || campoMensagem.touched)) {
+            <small class="wa-field__erro">Escreva a mensagem (mínimo 10 caracteres).</small>
+          }
+        </div>
+
+        <button type="submit" class="wa-submit" [disabled]="formulario.invalid">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          Continuar no WhatsApp
+        </button>
+
+        <p class="wa-aviso">
+          A mensagem é aberta no WhatsApp para confirmar o envio. Não guardamos os seus
+          dados neste site.
+          <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer">
+            Política de privacidade
+          </a>
+        </p>
+      </form>
+    } @else {
+      <div class="wa-sucesso">
+        <span class="wa-sucesso__icon">
+          <i class="fa-solid fa-check" aria-hidden="true"></i>
+        </span>
+        <h3>Mensagem pronta!</h3>
+        <p>
+          Confirme o envio na janela do WhatsApp que abriu. Se não apareceu, abra novamente.
+        </p>
+        <button type="button" class="wa-submit" (click)="abrirWhatsapp()">
+          Abrir WhatsApp
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="wa-voltar" (click)="editar()">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          Editar mensagem
+        </button>
+      </div>
+    }
+  </section>
+}

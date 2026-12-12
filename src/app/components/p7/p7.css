@@ -44,41 +44,82 @@
 
 /* Fixa a imagem no topo enquanto o texto do programa é lido. */
 .p7__media {
-  position: sticky;
-  top: calc(var(--header-height) + 32px);
+  position: static;
   display: flex;
   align-self: flex-start;
   align-items: flex-start;
   justify-content: flex-start;
+  order: 2;
 }
 
 .p7__media figure {
   position: relative;
   width: 100%;
-  max-width: 520px;
+  max-width: 480px;
   margin: 0;
-  padding: 12px;
-  border: 1px solid rgba(217, 164, 124, 0.38);
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+.p7__media figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(1, 28, 36, 0) 58%,
+      rgba(1, 28, 36, 0.16) 80%,
+      rgba(1, 28, 36, 0.72) 112%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(1, 28, 36, 0) 56%,
+      rgba(1, 28, 36, 0.42) 78%,
+      rgba(1, 28, 36, 0.9) 100%
+    );
+  pointer-events: none;
 }
 
 .p7__media img {
-  width: auto;
+  display: block;
+  width: 100%;
   max-width: 100%;
-  max-height: calc(100svh - var(--header-height) - 88px);
+  height: auto;
   object-fit: contain;
-  border-radius: 20px;
+  border-radius: inherit;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1200px) {
   .p7__media {
-    order: 2;
+    position: sticky;
+    top: calc(var(--header-height) + 32px);
   }
 }
 
 @media (max-width: 767px) {
+  .p7-section .eyebrow {
+    display: flex;
+    width: fit-content;
+    justify-content: center;
+    margin-inline: auto;
+  }
+
+  .p7__media {
+    order: 1;
+  }
+
+  .p7__copy {
+    order: 2;
+  }
+
+  .p7__copy .btn {
+    display: flex;
+    width: fit-content;
+    margin-inline: auto;
+  }
+
   .p7__media {
     position: static;
     margin-bottom: 40px;

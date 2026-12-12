@@ -17,8 +17,8 @@
 }
 
 .podcast__logo {
-  width: 110px;
-  margin-bottom: 28px;
+  width: clamp(120px, 11vw, 136px);
+  margin-bottom: 24px;
 }
 
 .podcast__intro .section-lead {
@@ -118,6 +118,10 @@
     text-align: center;
   }
 
+  .podcast__logo {
+    margin-inline: auto;
+  }
+
   .podcast__intro .eyebrow {
     justify-content: center;
   }
@@ -125,5 +129,12 @@
   .podcast__intro .section-title,
   .podcast__intro .section-lead {
     margin-inline: auto;
+  }
+
+  .podcast__intro .section-lead,
+  .platform p {
+    text-align: justify;
+    text-align-last: left;
+    hyphens: auto;
   }
 }

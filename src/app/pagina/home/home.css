@@ -6,37 +6,54 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  min-height: clamp(640px, 100svh, 920px);
+  min-height: clamp(500px, 35.15625vw, 675px);
   align-items: center;
   overflow: hidden;
   background-color: var(--ink-900);
-  background-image: url("/imagens/CAPA-BERNARDINO.png");
-  background-position: center right;
+  background-image: url("/imagens/header-bernardino-palestra.png");
+  background-position: center top;
   background-size: cover;
   background-repeat: no-repeat;
 }
 
-/* Camada de leitura: protege o texto sem apagar a fotografia */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(1, 28, 36, 0.96) 0%,
-      rgba(1, 41, 51, 0.86) 38%,
-      rgba(1, 41, 51, 0.28) 78%
-    ),
-    linear-gradient(0deg, rgba(1, 28, 36, 0.88), transparent 38%);
+  z-index: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(1, 28, 36, 0.92) 0%,
+    rgba(1, 28, 36, 0.8) 22%,
+    rgba(1, 28, 36, 0.52) 38%,
+    rgba(1, 28, 36, 0.14) 54%,
+    rgba(1, 28, 36, 0) 68%
+  );
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  height: clamp(96px, 12vw, 180px);
+  background: linear-gradient(
+    180deg,
+    rgba(1, 41, 51, 0) 0%,
+    rgba(1, 41, 51, 0.62) 58%,
+    var(--ink-800) 100%
+  );
+  pointer-events: none;
 }
 
 .hero__content {
   position: relative;
   z-index: 1;
   width: 100%;
-  padding-block: calc(var(--header-height) + 5rem) 8rem;
+  padding-block: 4rem 5rem;
 }
 
 .hero__content > * {
@@ -67,32 +84,37 @@
 }
 
 .hero__title {
-  max-width: 18ch;
+  max-width: 550px;
   color: #fff;
-  font-size: clamp(2.1rem, 4.6vw, 3.75rem);
-  font-weight: 600;
-  letter-spacing: -0.05em;
-  line-height: 1.08;
+  font-size: clamp(2.5rem, 4.65vw, 4.1875rem);
+  font-weight: 100;
+  letter-spacing: normal;
+  line-height: 1;
   text-wrap: balance;
 }
 
-.hero__title span {
+.hero__subtitle {
+  max-width: 550px;
+  margin-top: 12px;
   color: var(--sand-300);
+  font-size: clamp(2rem, 2.71vw, 2.4375rem);
+  font-weight: 400;
+  line-height: 1.05;
 }
 
 .hero__lead {
-  max-width: 48ch;
-  margin-top: 24px;
+  max-width: 38ch;
+  margin-top: 20px;
   color: rgba(243, 247, 246, 0.82);
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
-  line-height: 1.7;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.55;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 32px;
+  margin-top: 26px;
 }
 
 .hero__scroll {
@@ -135,34 +157,51 @@
 
 @media (max-width: 767px) {
   .hero {
-    min-height: 700px;
-    background-image: url("/imagens/bg-header-BA-2025-mobile.png");
-    background-position: center top;
+    min-height: 0;
+    flex-direction: column;
+    background-image: none;
   }
 
   .hero::before {
-    background:
-      linear-gradient(180deg, rgba(1, 28, 36, 0.72) 0%, rgba(1, 28, 36, 0.94) 62%),
-      linear-gradient(90deg, rgba(1, 28, 36, 0.6), rgba(1, 28, 36, 0.6));
+    position: static;
+    width: 100%;
+    aspect-ratio: 1;
+    flex: none;
+    background: url("/imagens/header-bernardino-palestra.png") 62% top / cover no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  }
+
+  .hero::after {
+    display: none;
   }
 
   .hero__content {
-    padding-block: calc(var(--header-height) + 3rem) 7rem;
+    box-sizing: border-box;
+    padding-block: 2.5rem 7rem;
     text-align: center;
   }
 
   .hero__title,
+  .hero__subtitle,
   .hero__lead {
     margin-inline: auto;
   }
 
   .hero__title {
-    max-width: 20ch;
-    font-size: clamp(1.85rem, 8vw, 2.4rem);
+    max-width: 550px;
+    font-size: clamp(2rem, 8.5vw, 3rem);
   }
 
+  .hero__subtitle {
+    font-size: clamp(1.65rem, 6.6vw, 2.2rem);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .hero__subtitle,
   .hero__lead {
-    max-width: 34ch;
+    max-width: 30ch;
   }
 
   .hero__actions {
@@ -181,7 +220,6 @@
 
 @media (min-width: 768px) and (max-width: 1023px) {
   .hero__title {
-    max-width: 16ch;
-    font-size: 2.6rem;
+    font-size: 3.25rem;
   }
 }

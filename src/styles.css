@@ -307,6 +307,28 @@ a {
   font-size: 0.8rem !important;
 }
 
+@media (max-width: 767px) {
+  main h1,
+  main h2,
+  main h3,
+  main h4,
+  main h5,
+  main h6 {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  main p:not(.eyebrow):not(.hero__subtitle):not(.clients__title):not(.radio__label):not(.radio__frequency):not(.radio__schedule):not(.radio-card__label):not(.radio-card__frequency) {
+    text-align: justify;
+    text-align-last: left;
+    hyphens: auto;
+  }
+
+  main .service-card__title::before {
+    margin-inline: auto;
+  }
+}
+
 /* ==========================================================================
    Movimento consciente
    ========================================================================== */

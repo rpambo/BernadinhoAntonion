@@ -5,11 +5,12 @@ import { NgcCookieConsentService, NgcStatusChangeEvent } from 'ngx-cookieconsent
 import { CookieService } from 'ngx-cookie-service';
 import { Subscription } from 'rxjs';
 import { GoogleAnalytics } from './services/google-analytics';
+import { WhatsappForm } from './components/whatsapp-form/whatsapp-form';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, CommonModule],
+  imports: [RouterOutlet, CommonModule, WhatsappForm],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

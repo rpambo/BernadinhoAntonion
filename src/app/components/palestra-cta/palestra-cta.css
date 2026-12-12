@@ -2,9 +2,7 @@
   position: relative;
   padding-block: clamp(4.5rem, 9vw, 7rem);
   border-block: 1px solid var(--line-dark);
-  background:
-    linear-gradient(90deg, rgba(1, 28, 36, 0.96) 0%, rgba(1, 28, 36, 0.78) 48%, rgba(1, 28, 36, 0.55) 100%),
-    url("/imagens/CAPA-BERNARDINO.png") center 34% / cover no-repeat;
+  background: linear-gradient(135deg, var(--ink-800), var(--ink-900));
   color: var(--on-dark);
 }
 
@@ -34,10 +32,6 @@
 }
 
 @media (max-width: 767px) {
-  .booking {
-    background-position: 62% center;
-  }
-
   .booking .btn {
     width: 100%;
   }
