@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Deixar passar ficheiros e pastas que existem (css, js, imagens, etc.)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Rotas da SPA (ex.: /palestras, /politica-de-privacidade) -> index.html
+  RewriteRule ^ index.html [L]
+</IfModule>
